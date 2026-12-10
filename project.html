@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Project | Clear Lines</title>
+  <meta name="description" content="How we researched, designed, prototyped and tested Clear Lines, an AI literacy website for UTM undergraduates.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="project">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Title -->
+    <section class="pj-hero">
+      <div class="container">
+        <p class="pj-eyebrow">CCT333 Social Innovation · Final Project · Fall 2026</p>
+        <h1>Clear Lines</h1>
+        <p class="pj-sub">Helping UTM students use AI with confidence</p>
+        <div class="pj-credits">
+          <div><span>Created by</span>Adesuwa Azenabor and Haniya Masood</div>
+          <div><span>Course</span>CCT333, Professor Book Sadprasid</div>
+        </div>
+        <div class="pj-hero-actions">
+          <a class="btn btn-light" href="https://www.figma.com/proto/WwX8BmiZ4ih07zZCd0VSha/prototype?node-id=8-2&amp;p=f&amp;t=lyPTRXtCEIdsxwwl-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=2%3A2" target="_blank" rel="noopener">Try our Figma prototype <span data-icon="external"></span></a>
+          <a class="btn btn-ghost-light" href="https://adesuwa222.github.io/ClearLines/">Explore the website <span data-icon="arrowRight"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container pj-layout">
+      <nav class="pj-toc" aria-label="Project sections">
+        <p class="pj-toc-title">On this page</p>
+        <ol>
+          <li><a href="#issue"><b>01</b>The issue</a></li>
+          <li><a href="#research"><b>02</b>User research</a></li>
+          <li><a href="#findings"><b>03</b>Findings</a></li>
+          <li><a href="#design"><b>04</b>Our solution</a></li>
+          <li><a href="#prototype"><b>05</b>Prototype</a></li>
+          <li><a href="#evaluation"><b>06</b>Evaluation</a></li>
+          <li><a href="#impact"><b>07</b>Impact and reflection</a></li>
+        </ol>
+      </nav>
+
+      <div class="pj-content">
+
+        <!-- 1. Issue -->
+        <section class="pj-section" id="issue">
+          <header class="pj-head"><span class="pj-num">01</span><h2>The issue</h2></header>
+          <div class="pj-split">
+            <div>
+              <p class="pj-lead">Many UTM students use AI for school, but the rules about it are hard to understand. First years are affected the most.</p>
+              <p><b>Example:</b> it is late at night and a first year student wants ChatGPT to explain her assignment instructions. Her syllabus says AI is not allowed unless permitted. Is this allowed? Nobody is there to ask, so she guesses.</p>
+            </div>
+            <figure class="pj-figure">
+              <div class="pj-syllabus" role="img" aria-label="Example of a syllabus AI policy line">
+                <p class="pj-syllabus-label">Course syllabus</p>
+                <p class="pj-syllabus-line">The use of generative AI tools is not permitted in this course unless explicitly permitted by the instructor.</p>
+                <p class="pj-syllabus-q">Permitted for what?</p>
+              </div>
+              <figcaption>A typical syllabus line. It says AI is restricted, but not which tasks are okay.</figcaption>
+            </figure>
+          </div>
+          <h3>Why it is systemic</h3>
+          <p>The problem comes from how AI rules are set and shared at the university, so it repeats in every new course.</p>
+          <ol class="pj-flow">
+            <li><span>Policy</span><b>Each instructor decides</b>Every course can have different AI rules.</li>
+            <li><span>Practice</span><b>One vague line</b>Syllabi rarely say which tasks are okay.</li>
+            <li><span>Resources</span><b>Help is hard to find</b>Support is spread across different websites.</li>
+            <li><span>Result</span><b>Students guess</b>They ask friends, avoid AI or take a risk.</li>
+          </ol>
+        </section>
+
+        <!-- 2. Research -->
+        <section class="pj-section" id="research">
+          <header class="pj-head"><span class="pj-num">02</span><h2>User research</h2></header>
+          <h3>Our research questions</h3>
+          <dl class="pj-rq">
+            <div><dt>RQ1</dt><dd>How do UTM students use AI in their schoolwork, and what shapes those choices?</dd></div>
+            <div><dt>RQ2</dt><dd>What do students know about UTM's AI literacy resources, and what affects whether they use them?</dd></div>
+            <div><dt>RQ3</dt><dd>What challenges do students face when using AI responsibly, and where do they turn for help?</dd></div>
+          </dl>
+          <div class="pj-stats">
+            <div><b>34</b>students from every year answered our online survey</div>
+            <div><b>5</b>first to third year students took part in interviews</div>
+          </div>
+          <div class="pj-two">
+            <div>
+              <h3>Online survey</h3>
+              <p>11 short questions shared on Instagram, Discord and club group chats.</p>
+              <p class="pj-why"><b>Why it fit:</b> it showed us patterns across many students, which answered RQ1 and RQ2.</p>
+            </div>
+            <div>
+              <h3>Interviews</h3>
+              <p>20 to 25 minute conversations in a UTM Library study room.</p>
+              <p class="pj-why"><b>Why it fit:</b> it told us the reasons behind the numbers in students' own words, which answered RQ3.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Findings -->
+        <section class="pj-section" id="findings">
+          <header class="pj-head"><span class="pj-num">03</span><h2>Findings</h2></header>
+          <p>For the survey, we counted each answer as a percentage and compared answers by year. For the interviews, we each coded the notes on our own, then grouped the codes into six themes.</p>
+
+          <div class="pj-finding">
+            <div>
+              <p class="pj-finding-label">Finding 1 · RQ1</p>
+              <h3>Students know the rules exist, but not what they mean</h3>
+              <p><b>79%</b> knew about the AI rules in their syllabus, but their average confidence was only <b>2.85 out of 5</b>. First years were the least sure, with an average of <b>2.0</b>.</p>
+            </div>
+            <figure class="pj-figure">
+              <img src="assets/project/chart-confidence.png" alt="Bar chart of confidence ratings from 1 to 5. Most students chose 3 or lower." loading="lazy">
+              <figcaption>Most students rated their confidence 3 or lower.</figcaption>
+            </figure>
+          </div>
+
+          <div class="pj-finding">
+            <div>
+              <p class="pj-finding-label">Finding 2 · RQ2</p>
+              <h3>The help exists, but students don't know about it</h3>
+              <p>Only <b>21%</b> knew the UTM Library offers AI support. Students knew the warnings, but not where to get help.</p>
+            </div>
+            <figure class="pj-figure">
+              <img src="assets/project/chart-resources.png" alt="Bar chart of UTM AI resources students had heard of. 79% knew the syllabus rules and only 21% knew UTM Library AI support." loading="lazy">
+              <figcaption>UTM Library AI support was the least known resource.</figcaption>
+            </figure>
+          </div>
+
+          <div class="pj-finding">
+            <div>
+              <p class="pj-finding-label">Finding 3 · RQ3</p>
+              <h3>When unsure, students turn to informal sources</h3>
+              <p><b>76%</b> go to friends, search online, ask the AI itself or ask nobody. Only <b>15%</b> ask their professor or TA.</p>
+              <blockquote class="pj-inline-quote">"If it explains the concept and then I write it, is that still cheating? Nobody tells you."<cite>First year student</cite></blockquote>
+            </div>
+            <figure class="pj-figure">
+              <img src="assets/project/chart-help.png" alt="Bar chart of where students go for help. Most go to friends, search online or ask nobody. Only 15% ask a professor or TA." loading="lazy">
+              <figcaption>Few students ask a professor or TA for help.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 4. Design -->
+        <section class="pj-section" id="design">
+          <header class="pj-head"><span class="pj-num">04</span><h2>Our solution</h2></header>
+          <p class="pj-lead"><b>Clear Lines</b> is a website with three parts: <b>AI Use Guidelines</b>, <b>Check It First</b> and <b>AI Resources</b>.</p>
+          <ol class="pj-trace">
+            <li><span>What we found</span>Students know the rules exist but don't know what they mean for each task.</li>
+            <li><span>What we designed</span>A page that sorts common tasks into <i class="c-green">Allowed</i>, <i class="c-amber">Allowed with disclosure</i> and <i class="c-red">Not allowed</i>, with simple examples and a "Before You Decide" checklist.</li>
+            <li><span>Why it helps</span>Students can match their task to a category in seconds instead of guessing, and still remember to check their own course rules.</li>
+          </ol>
+          <p class="pj-note">Because only 21% knew about Library AI support, we also built the AI Resources page.</p>
+
+          <h3>Storyboard</h3>
+          <p>Frame 4 is where our design helps, and it is the part we prototyped.</p>
+          <ol class="pj-story">
+            <li><img src="assets/project/sb1.jpg" alt="Sketch of a student working on a laptop" loading="lazy"><b>1. The problem</b>He is stuck on an assignment with many steps.</li>
+            <li><img src="assets/project/sb2.jpg" alt="Sketch of hands typing a request to ChatGPT" loading="lazy"><b>2. He uses ChatGPT</b>He asks it to explain the instructions and help with an outline.</li>
+            <li><img src="assets/project/sb3.jpg" alt="Sketch of the student looking confused" loading="lazy"><b>3. He is unsure</b>His professor never explained the AI rules.</li>
+            <li class="is-key"><img src="assets/project/sb4.jpg" alt="Sketch of the student pointing at the Clear Lines website" loading="lazy"><b>4. He finds Clear Lines</b>He explores the three categories and examples. <em>Prototyped</em></li>
+            <li><img src="assets/project/sb5.jpg" alt="Sketch of the student smiling at his laptop" loading="lazy"><b>5. The outcome</b>He understands his options and checks his syllabus.</li>
+          </ol>
+        </section>
+
+        <!-- 5. Prototype -->
+        <section class="pj-section" id="prototype">
+          <header class="pj-head"><span class="pj-num">05</span><h2>Prototype</h2></header>
+          <p class="pj-lead">We built a clickable Figma prototype of the <b>AI Use Guidelines page</b>. Students could open each category, read the examples and click a task to see more.</p>
+          <div class="pj-walk">
+            <figure class="pj-figure">
+              <img src="assets/project/proto-allowed.png" alt="Prototype guidelines page with the Allowed category open" loading="lazy">
+              <figcaption>Each category opens to show example tasks.</figcaption>
+            </figure>
+            <figure class="pj-figure">
+              <img src="assets/project/proto-detail.png" alt="Prototype task page showing what is fine and what crosses the line" loading="lazy">
+              <figcaption>A task page shows what is fine and what crosses the line.</figcaption>
+            </figure>
+          </div>
+          <div class="pj-msf">
+            <div><span>Method</span><b>Interactive</b>Students click through on their own, so we can see how they explore.</div>
+            <div><span>Scope</span><b>Vertical</b>We focused on one feature, the AI Use Guidelines page.</div>
+            <div><span>Fidelity</span><b>Medium</b>Real wording and colours, since the test depends on how students read them.</div>
+          </div>
+          <div class="pj-callout">
+            <span>What we wanted to test</span>
+            <p>Can students understand the three categories and know what to check before using AI?</p>
+          </div>
+          <p><a class="pj-link" href="https://www.figma.com/proto/WwX8BmiZ4ih07zZCd0VSha/prototype?node-id=8-2&amp;p=f&amp;t=lyPTRXtCEIdsxwwl-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=2%3A2" target="_blank" rel="noopener">Open the Figma prototype <span data-icon="external"></span></a></p>
+        </section>
+
+        <!-- 6. Evaluation -->
+        <section class="pj-section" id="evaluation">
+          <header class="pj-head"><span class="pj-num">06</span><h2>Evaluation</h2></header>
+          <dl class="pj-rq">
+            <div><dt>Question</dt><dd>Can students use the AI Use Guidelines page to tell the three categories apart and know what to check before using AI?</dd></div>
+            <div><dt>Who</dt><dd>4 UTM students who use AI. Two were from our interviews and two were new first years.</dd></div>
+            <div><dt>Task</dt><dd>Imagine you are a first year using ChatGPT to understand your instructions and make an outline. Use the page to decide if that is allowed.</dd></div>
+          </dl>
+          <h3>What happened</h3>
+          <div class="pj-results">
+            <div><b>4 / 4</b>understood the three categories.</div>
+            <div><b>2 / 4</b>missed "Making an outline" because that section was closed.</div>
+            <div><b>3 / 4</b>asked what a disclosure note should say.</div>
+          </div>
+
+          <div class="pj-finding">
+            <div>
+              <h3>What we kept and changed</h3>
+              <p><b>Kept:</b> the three categories, because everyone understood them.</p>
+              <p><b>Changed:</b> two students never opened the yellow section. One said, "Oh, I didn't see the yellow one had stuff in it." So in the final website, every category is open, there is a search bar, and there is a disclosure note students can copy.</p>
+            </div>
+            <figure class="pj-figure">
+              <img src="assets/project/final-guidelines.png" alt="Final Clear Lines guidelines page with a search bar and all categories open" loading="lazy">
+              <figcaption>The final page, with search and every category open.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 7. Impact and reflection -->
+        <section class="pj-section" id="impact">
+          <header class="pj-head"><span class="pj-num">07</span><h2>Impact and reflection</h2></header>
+          <div class="pj-two">
+            <div>
+              <h3>The difference it could make</h3>
+              <p>Clear Lines could help students, especially first years, get a clear answer quickly instead of guessing. It could also help them find UTM support they didn't know about.</p>
+            </div>
+            <div>
+              <h3>What we still need to test</h3>
+              <ul class="pj-list">
+                <li>Whether students use it on real assignments over a full term</li>
+                <li>Whether it works for more students across different programs</li>
+                <li>Whether instructors would link it in Quercus</li>
+              </ul>
+            </div>
+          </div>
+          <p class="pj-gap"><b>What we would do differently:</b> we would watch students complete a task during interviews, not just ask them questions, because what people say and what they do can be different.</p>
+          <div class="pj-callout">
+            <span>What we learned</span>
+            <p>Testing early shows problems you can't see on your own. In future projects, we will test the most important screen first, before building everything.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.pj-toc a');
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      if (!('IntersectionObserver' in window)) return;
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            links.forEach(function (l) { l.classList.remove('active'); });
+            var a = map[e.target.id]; if (a) a.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      document.querySelectorAll('.pj-section').forEach(function (s) { obs.observe(s); });
+    })();
+  </script>
+</body>
+</html>

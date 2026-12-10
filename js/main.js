@@ -58,7 +58,8 @@ const NAV = [
   { href: 'index.html', label: 'Home', key: 'home', accent: 'var(--indigo)' },
   { href: 'guidelines.html', label: 'AI Use Guidelines', key: 'guidelines', accent: 'var(--purple)' },
   { href: 'check-it-first.html', label: 'Check It First', key: 'check', accent: 'var(--teal)' },
-  { href: 'resources.html', label: 'AI Resources', key: 'resources', accent: 'var(--sky-bright)' }
+  { href: 'resources.html', label: 'AI Resources', key: 'resources', accent: 'var(--sky-bright)' },
+  { href: 'project.html', label: 'Our Project', key: 'project', accent: 'var(--navy)' }
 ];
 
 function renderHeader() {
