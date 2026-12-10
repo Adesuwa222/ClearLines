@@ -1,6 +1,6 @@
 # Clear Lines
 
-AI literacy support for UTM undergraduates. Project by Adesuwa Azenabor and Haniya Masood.
+This website is about AI literacy support for UTM undergraduates. Project by Adesuwa Azenabor and Haniya Masood.
 
 Clear Lines has three features:
 
