@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Use Guidelines | Clear Lines</title>
+  <meta name="description" content="See which school tasks are usually allowed, allowed with disclosure, or not allowed when using AI at UTM.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="guidelines">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="hero hero-guidelines hero-sm">
+      <div class="container hero-content">
+        <span class="eyebrow">AI Use Guidelines</span>
+        <h1>Can I use AI for this?</h1>
+        <p class="lead">Pick the task you want to use AI for. These are general examples, not official rules. Always check your syllabus.</p>
+        <div class="search-wrap">
+          <span data-icon="search"></span>
+          <label for="task-search" class="sr-only">Search tasks</label>
+          <input id="task-search" class="search-input" type="search" autocomplete="off"
+                 placeholder="What do you want to use AI for? e.g. outline, grammar, summary">
+        </div>
+        <p class="search-status" id="search-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="decide">
+          <div class="decide-icon"><span data-icon="bulb"></span></div>
+          <div>
+            <h2>Before You Decide</h2>
+            <div data-checklist="decide"></div>
+          </div>
+          <p class="decide-note"><span data-icon="info"></span>AI policies can vary between courses and assignments. When in doubt, ask your instructor.</p>
+        </div>
+
+        <div id="categories"></div>
+
+        <div class="no-results" id="no-results">
+          <p><strong>No match.</strong> Try another word, or check your syllabus and ask your instructor.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const wrap = document.getElementById('categories');
+      const heads = { allowed: 'head-allowed', disclosure: 'head-disclosure', not: 'head-not' };
+
+      wrap.innerHTML = Object.keys(CATEGORY_INFO).map(cat => {
+        const info = CATEGORY_INFO[cat];
+        const tasks = TASKS.filter(t => t.cat === cat);
+        return `
+        <section class="category" data-cat="${cat}" aria-labelledby="h-${cat}">
+          <div class="category-head ${heads[cat]}">
+            <div class="cat-icon">${icon(CATEGORIES[cat].icon)}</div>
+            <div>
+              <h2 id="h-${cat}">${info.title}</h2>
+              <p>${info.line}</p>
+            </div>
+            <span class="count" data-count>${tasks.length} tasks</span>
+          </div>
+          <div class="task-grid">
+            ${tasks.map(t => `
+              <a class="card card-link task-card task-${cat}" href="task.html?id=${t.id}"
+                 data-search="${(t.name + ' ' + t.hint + ' ' + t.keywords).toLowerCase()}">
+                <h3>${t.name}</h3>
+                <p>${t.hint}</p>
+                <span class="text-link">See details ${icon('arrowRight')}</span>
+              </a>`).join('')}
+          </div>
+        </section>`;
+      }).join('');
+
+      const input = document.getElementById('task-search');
+      const status = document.getElementById('search-status');
+      const none = document.getElementById('no-results');
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        let total = 0;
+        document.querySelectorAll('.category').forEach(section => {
+          let shown = 0;
+          section.querySelectorAll('.task-card').forEach(card => {
+            const match = !q || q.split(/\s+/).every(w => card.dataset.search.includes(w));
+            card.style.display = match ? '' : 'none';
+            if (match) shown++;
+          });
+          section.style.display = shown ? '' : 'none';
+          section.querySelector('[data-count]').textContent = shown + (shown === 1 ? ' task' : ' tasks');
+          total += shown;
+        });
+        none.classList.toggle('show', q && total === 0);
+        status.textContent = q ? (total ? `${total} matching ${total === 1 ? 'task' : 'tasks'}` : '') : '';
+      });
+    });
+  </script>
+</body>
+</html>

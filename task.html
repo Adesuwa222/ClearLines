@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task | Clear Lines</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="guidelines">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="section-tight" style="padding-top:40px">
+      <div class="container" id="task-root"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const root = document.getElementById('task-root');
+      const id = new URLSearchParams(window.location.search).get('id');
+      const t = TASKS.find(x => x.id === id);
+
+      if (!t) {
+        root.innerHTML = `
+          <div class="not-found">
+            <h1 class="task-title">We couldn’t find that task</h1>
+            <p style="color:var(--muted);margin-bottom:24px">It may have moved. Go back to the guidelines to see every task.</p>
+            <a class="btn btn-primary" href="guidelines.html">${icon('arrowLeft')} Back to guidelines</a>
+          </div>`;
+        return;
+      }
+
+      document.title = `${t.name} | Clear Lines`;
+
+      const noteHTML = t.note ? `
+        <div class="note-box">
+          <h2>${icon('warning')} Copy this note into your assignment</h2>
+          <p class="note-text" id="note-text">${t.note}</p>
+          <button class="btn btn-outline btn-sm" type="button" id="copy-note">${icon('copy')} Copy note</button>
+        </div>` : '';
+
+      const insteadHTML = t.instead ? `
+        <div class="instead-box">
+          <h2>What to do instead</h2>
+          <p style="margin-top:6px">${t.instead}</p>
+          ${t.insteadLink ? `<a class="text-link" style="margin-top:12px" href="${t.insteadLink.href}">${t.insteadLink.label} ${icon('arrowRight')}</a>` : ''}
+        </div>` : '';
+
+      root.innerHTML = `
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span>
+          <a href="guidelines.html">AI Use Guidelines</a><span>/</span>
+          <span aria-current="page">${t.name}</span>
+        </nav>
+        <a class="back-link" href="guidelines.html">${icon('arrowLeft')} Back to guidelines</a>
+        <h1 class="task-title">${t.name}</h1>
+        ${catBadge(t.cat, true)}
+
+        <div class="detail-grid" style="margin-top:32px">
+          <div class="detail-main">
+            <div class="card">
+              <h2>Why it’s in this category</h2>
+              <p>${t.why}</p>
+              <div class="compare" style="margin-top:22px">
+                <div class="compare-box compare-fine">
+                  <h3>${icon('checkCircle')} This is fine</h3>
+                  <p>${t.fine}</p>
+                </div>
+                <div class="compare-box compare-cross">
+                  <h3>${icon('xCircle')} This crosses the line</h3>
+                  <p>${t.cross}</p>
+                </div>
+              </div>
+            </div>
+            ${noteHTML}
+            ${insteadHTML}
+          </div>
+
+          <aside class="side" aria-label="Before you decide">
+            <div class="decide-card">
+              <div class="decide-icon">${icon('bulb')}</div>
+              <h2>Before You Decide</h2>
+              ${checklistHTML('side')}
+            </div>
+            <div class="card">
+              <h2>Check another task</h2>
+              <a class="btn btn-primary btn-block" href="guidelines.html">See all tasks</a>
+              <a class="text-link practice-link" style="margin-top:16px" href="check-it-first.html">Practise checking AI answers ${icon('arrowRight')}</a>
+            </div>
+          </aside>
+        </div>`;
+
+      const btn = document.getElementById('copy-note');
+      if (btn) {
+        btn.addEventListener('click', async () => {
+          const ok = await copyText(t.note);
+          showToast(ok ? 'Note copied! Paste it at the end of your assignment.' : 'Couldn’t copy. Select the text and copy it yourself.');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

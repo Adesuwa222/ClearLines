@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check It First | Clear Lines</title>
+  <meta name="description" content="Four short activities to practise spotting AI answers that need checking.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="check">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="hero hero-check hero-sm">
+      <div class="container hero-content">
+        <span class="eyebrow">Check It First</span>
+        <h1>AI can sound confident and still be wrong.</h1>
+        <p class="lead">Practise spotting what needs checking before you use it. 4 short activities, about 3 minutes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-teal" href="#quiz">Start <span data-icon="arrowRight"></span></a>
+        </div>
+        <p class="notice"><span data-icon="info"></span>All examples on this page are made up for practice.</p>
+      </div>
+    </section>
+
+    <section class="section" id="quiz" style="scroll-margin-top:80px">
+      <div class="container">
+        <div class="quiz-wrap">
+          <div class="progress" id="progress">
+            <span class="progress-label" id="progress-label">Activity 1 of 4</span>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <span class="progress-score" id="progress-score">Score 0 / 10</span>
+          </div>
+          <div id="activities"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
